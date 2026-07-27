@@ -237,6 +237,23 @@ class TechnicalEngine:
         self.df["Doji"] = body_size <= (0.10 * candle_range)
         logger.debug("Computed Doji.")
 
+    def _add_inside_bar(self) -> None:
+        """
+        Add Inside Bar Breakout columns.
+        An Inside Bar is when High <= Prev High and Low >= Prev Low.
+        """
+        prev_high = self.df["High"].shift(1)
+        prev_low = self.df["Low"].shift(1)
+        curr_high = self.df["High"]
+        curr_low = self.df["Low"]
+        curr_close = self.df["Close"]
+        curr_open = self.df["Open"]
+
+        is_inside_bar = (curr_high <= prev_high) & (curr_low >= prev_low)
+        self.df["Bullish_Inside_Bar"] = is_inside_bar & (curr_close > curr_open)
+        self.df["Bearish_Inside_Bar"] = is_inside_bar & (curr_close < curr_open)
+        logger.debug("Computed Bullish_Inside_Bar and Bearish_Inside_Bar.")
+
     def _add_geometry_features(self) -> None:
         """
         Add three continuous candle geometry ratio columns.
@@ -309,6 +326,7 @@ class TechnicalEngine:
         self._add_engulfing_patterns()
         self._add_hammer_shooting_star()
         self._add_doji()
+        self._add_inside_bar()
         self._add_geometry_features()
         self._add_target()
 

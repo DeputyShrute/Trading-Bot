@@ -127,7 +127,7 @@ st.sidebar.title("⚙️ Strategy Parameters")
 
 symbol_option = st.sidebar.selectbox(
     "Forex Ticker Pair",
-    options=["EURUSD=X", "GBPUSD=X", "Custom"],
+    options=["EURUSD=X", "GBPUSD=X", "AUDUSD=X", "USDCAD=X", "USDJPY=X", "EURGBP=X", "XAUUSD=X", "Custom"],
     index=0,
 )
 
@@ -149,7 +149,7 @@ risk_pct = st.sidebar.slider(
     "Risk Per Trade (%)",
     min_value=0.1,
     max_value=5.0,
-    value=1.0,
+    value=2.0,
     step=0.1,
 )
 risk_per_trade = risk_pct / 100.0

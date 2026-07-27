@@ -30,6 +30,8 @@ _FEATURE_COLS: List[str] = [
     "Hammer",
     "Shooting_Star",
     "Doji",
+    "Bullish_Inside_Bar",
+    "Bearish_Inside_Bar",
 ]
 
 
@@ -182,6 +184,8 @@ class ModelEngine:
             "Hammer",
             "Shooting_Star",
             "Doji",
+            "Bullish_Inside_Bar",
+            "Bearish_Inside_Bar",
         ]:
             feat[col] = self.df[col].astype(int)
 
@@ -583,7 +587,7 @@ class ModelEngine:
                 feat[col] = df[col]
 
             # Boolean pattern columns — cast to int for XGBoost compatibility
-            for col in ["Bullish_Engulfing", "Bearish_Engulfing", "Hammer", "Shooting_Star", "Doji"]:
+            for col in ["Bullish_Engulfing", "Bearish_Engulfing", "Hammer", "Shooting_Star", "Doji", "Bullish_Inside_Bar", "Bearish_Inside_Bar"]:
                 feat[col] = df[col].astype(int)
 
             # ------------------------------------------------------------------
