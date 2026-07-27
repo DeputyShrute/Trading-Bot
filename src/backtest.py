@@ -16,8 +16,8 @@ logger.setLevel(logging.INFO)
 # ---------------------------------------------------------------------------
 
 _PIP_SIZE: float = 0.0001          # Standard pip for 4-decimal pairs (EUR, GBP)
-_LONG_PROB_THRESHOLD: float = 0.60  # Minimum XGBoost probability for Long signal
-_SHORT_PROB_THRESHOLD: float = 0.40  # Maximum XGBoost probability for Short signal (P(bear) > 0.60)
+_LONG_PROB_THRESHOLD: float = 0.55  # Minimum XGBoost probability for Long signal
+_SHORT_PROB_THRESHOLD: float = 0.45  # Maximum XGBoost probability for Short signal (P(bear) > 0.55)
 _SL_ATR_MULTIPLE: float = 1.0       # Stop Loss = Entry ± (ATR × 1.0)
 _TP_ATR_MULTIPLE: float = 1.5       # Take Profit = Entry ± (ATR × 1.5)
 
@@ -71,7 +71,7 @@ class BacktestEngine:
         model_engine,  # ModelEngine — avoid circular import; duck-typed
         symbol: str = "EURUSD=X",
         starting_balance: float = 10_000.0,
-        risk_per_trade: float = 0.01,
+        risk_per_trade: float = 0.02,
         max_holding_bars: int = 5,
         usd_rate: float = 1.0,
         data_dir: Optional[Union[str, Path]] = None,
@@ -108,6 +108,8 @@ class BacktestEngine:
             "Open", "High", "Low", "Close",
             "EMA_200", "ATR_14",
             "Bullish_Engulfing", "Bearish_Engulfing",
+            "Hammer", "Shooting_Star",
+            "Bullish_Inside_Bar", "Bearish_Inside_Bar",
         }
         missing = required_cols - set(df.columns)
         if missing:
@@ -366,6 +368,10 @@ class BacktestEngine:
             atr_t: float = float(row_t["ATR_14"])
             bull_eng: bool = bool(row_t["Bullish_Engulfing"])
             bear_eng: bool = bool(row_t["Bearish_Engulfing"])
+            hammer: bool = bool(row_t["Hammer"])
+            shooting_star: bool = bool(row_t["Shooting_Star"])
+            bull_inside: bool = bool(row_t["Bullish_Inside_Bar"])
+            bear_inside: bool = bool(row_t["Bearish_Inside_Bar"])
             prob_t: float = float(prob_series.iloc[t])
 
             # Skip bars with NaN probability (warm-up rows)
@@ -378,12 +384,12 @@ class BacktestEngine:
             # ----------------------------------------------------------------
             long_signal: bool = (
                 close_t > ema_t
-                and bull_eng
+                and (bull_eng or hammer or bull_inside)
                 and prob_t > _LONG_PROB_THRESHOLD
             )
             short_signal: bool = (
                 close_t < ema_t
-                and bear_eng
+                and (bear_eng or shooting_star or bear_inside)
                 and prob_t < _SHORT_PROB_THRESHOLD
             )
 
@@ -411,12 +417,16 @@ class BacktestEngine:
             # ----------------------------------------------------------------
             # SL / TP levels
             # ----------------------------------------------------------------
+            # Dynamic Take Profit: Expand on strong trend
+            ema_dist = abs(entry - ema_t) / ema_t
+            tp_mult = 2.0 if ema_dist > 0.005 else _TP_ATR_MULTIPLE
+
             if direction == "LONG":
                 sl: float = entry - (atr_t * _SL_ATR_MULTIPLE)
-                tp: float = entry + (atr_t * _TP_ATR_MULTIPLE)
+                tp: float = entry + (atr_t * tp_mult)
             else:
                 sl = entry + (atr_t * _SL_ATR_MULTIPLE)
-                tp = entry - (atr_t * _TP_ATR_MULTIPLE)
+                tp = entry - (atr_t * tp_mult)
 
             # ----------------------------------------------------------------
             # Position sizing (dynamic 1% risk on rolling balance)
@@ -434,6 +444,7 @@ class BacktestEngine:
             outcome: str = "NONE"
             pnl_price: float = 0.0
             exit_k: int = t + 1
+            current_sl = sl
 
             for k in range(t + 1, max_k + 1):
                 row_k = self.df.iloc[k]
@@ -443,11 +454,17 @@ class BacktestEngine:
                 is_final = (k == max_k)
 
                 outcome, pnl_price = self._resolve_trade(
-                    direction, entry, sl, tp, bar_high, bar_low, bar_close, is_final_bar=is_final
+                    direction, entry, current_sl, tp, bar_high, bar_low, bar_close, is_final_bar=is_final
                 )
                 if outcome != "NONE":
                     exit_k = k
                     break
+
+                # Breakeven Rule: If price reaches 1.0 ATR in profit, move SL to Entry
+                if direction == "LONG" and bar_high >= entry + (atr_t * 1.0):
+                    current_sl = max(current_sl, entry)
+                elif direction == "SHORT" and bar_low <= entry - (atr_t * 1.0):
+                    current_sl = min(current_sl, entry)
 
             exit_row = self.df.iloc[exit_k]
             exit_date = exit_row[date_col] if date_col in self.df.columns else exit_row.name
@@ -671,8 +688,8 @@ if __name__ == "__main__":
     parser.add_argument(
         "--risk",
         type=float,
-        default=0.01,
-        help="Risk per trade as a fraction (default: 0.01 = 1%%)",
+        default=0.02,
+        help="Risk per trade as a fraction (default: 0.02 = 2%%)",
     )
     parser.add_argument(
         "--holding",

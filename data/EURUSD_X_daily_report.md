@@ -1,14 +1,14 @@
 # 📈 Daily Signal & ML Inference Report: `EURUSD=X`
 
 **Date of Signal Bar:** `2026-07-23`  
-**Report Generated At:** `2026-07-26 20:07:13 UTC`
+**Report Generated At:** `2026-07-27 09:12:44 UTC`
 
 ---
 
 ## 🎯 Executive Summary
 
 - **Signal Verdict:** **⚪ NO ACTIVE SIGNAL (HOLD)**
-- **$T+1$ Bullish Direction Probability:** `0.7961` (79.61%)
+- **$T+1$ Bullish Direction Probability:** `0.7988` (79.88%)
 - **Macro Trend Filter (200 EMA):** `BEARISH (Price < 200 EMA)`
 - **Primary Reversal Pattern:** `None`
 
@@ -47,7 +47,7 @@
 ### Rule Evaluation Breakdown:
 1. **Trend Check ($Close > 200\text{ EMA}$):** `PASS (Short)`
 2. **Candlestick Pattern:** `FAIL (No Engulfing Pattern)`
-3. **Probability Threshold:** `PASS (0.7961 > 0.60)`
+3. **Probability Threshold:** `PASS (0.7988 > 0.60)`
 
 ---
 ## ⏸️ Trade Recommendation
@@ -58,15 +58,15 @@
 ---
 ## 📊 XGBoost Model Performance & Test Metrics
 
-- **Test Set Accuracy:** `0.6860` (68.60%)
-- **Test Set ROC-AUC:** `0.7183`
+- **Test Set Accuracy:** `0.6744` (67.44%)
+- **Test Set ROC-AUC:** `0.7185`
 
 | Class / Metric | Precision | Recall | F1-Score | Support |
 | :--- | :--- | :--- | :--- | :--- |
-| **Bearish (0)** | `0.7091` | `0.9017` | `0.7939` | `173.0` |
-| **Bullish (1)** | `0.5526` | `0.2471` | `0.3415` | `85.0` |
-| **Macro Average** | `0.6309` | `0.5744` | `0.5677` | `258.0` |
-| **Weighted Average** | `0.6575` | `0.6860` | `0.6448` | `258.0` |
+| **Bearish (0)** | `0.6910` | `0.9306` | `0.7931` | `173.0` |
+| **Bullish (1)** | `0.5200` | `0.1529` | `0.2364` | `85.0` |
+| **Macro Average** | `0.6055` | `0.5418` | `0.5147` | `258.0` |
+| **Weighted Average** | `0.6347` | `0.6744` | `0.6097` | `258.0` |
 
 ---
 *Report automatically compiled by Algorithmic Trading Pipeline (Module 5)*
