@@ -1,0 +1,17 @@
+{
+  "Symbol": "EURUSD=X",
+  "Starting_Balance_USD": 10000.0,
+  "Final_Balance_USD": 10308.77,
+  "Total_Return_Pct": 3.09,
+  "Total_Trades": 11,
+  "Win_Rate_Pct": 36.36,
+  "Profit_Factor": 1.7491,
+  "Max_Drawdown_Pct": -2.85,
+  "Avg_Net_PnL_USD": 28.0702,
+  "Sharpe_Approx": 3.8587,
+  "Outcome_Breakdown": {
+    "TP": 4,
+    "SL": 4,
+    "TIME_EXIT": 3
+  }
+}

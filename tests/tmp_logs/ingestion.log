@@ -1,0 +1,28 @@
+[2026-07-26 16:47:56,988] INFO - ingestion - Dropped 1 rows containing missing/NaN price values.
+[2026-07-26 16:47:56,995] INFO - ingestion - Fetching EURUSD=X daily data from yfinance between 2024-01-01 and 2024-01-15...
+[2026-07-26 16:47:57,553] INFO - ingestion - Successfully cached data for EURUSD=X to D:\Programming\AI Projects\Trading-Bot\tests\tmp_data\EURUSD_X_1D.csv
+[2026-07-26 16:47:57,554] INFO - ingestion - Loading cached data for EURUSD=X from D:\Programming\AI Projects\Trading-Bot\tests\tmp_data\EURUSD_X_1D.csv
+[2026-07-26 16:49:28,617] INFO - ingestion - Dropped 1 rows containing missing/NaN price values.
+[2026-07-26 16:49:28,638] INFO - ingestion - Fetching EURUSD=X daily data from yfinance between 2024-01-01 and 2024-01-15...
+[2026-07-26 16:49:29,325] INFO - ingestion - Successfully cached data for EURUSD=X to D:\Programming\AI Projects\Trading-Bot\tests\tmp_data\EURUSD_X_1D.csv
+[2026-07-26 16:49:29,328] INFO - ingestion - Loading cached data for EURUSD=X from D:\Programming\AI Projects\Trading-Bot\tests\tmp_data\EURUSD_X_1D.csv
+[2026-07-26 18:23:15,706] INFO - ingestion - Dropped 1 rows containing missing/NaN price values.
+[2026-07-26 18:23:15,713] INFO - ingestion - Fetching EURUSD=X daily data from yfinance between 2024-01-01 and 2024-01-15...
+[2026-07-26 18:23:16,214] INFO - ingestion - Successfully cached data for EURUSD=X to D:\Programming\AI Projects\Trading-Bot\tests\tmp_data\EURUSD_X_1D.csv
+[2026-07-26 18:23:16,214] INFO - ingestion - Loading cached data for EURUSD=X from D:\Programming\AI Projects\Trading-Bot\tests\tmp_data\EURUSD_X_1D.csv
+[2026-07-26 18:23:16,805] INFO - ingestion - Fetching EURUSD=X daily data from yfinance between 2021-07-27 and 2026-07-26...
+[2026-07-26 18:23:16,961] INFO - ingestion - Successfully cached data for EURUSD=X to C:\Users\RYANEA~1\AppData\Local\Temp\test_mod5_kyd8dvqu\data\EURUSD_X_1D.csv
+[2026-07-26 18:23:19,978] INFO - ingestion - Loading cached data for EURUSD=X from D:\Programming\AI Projects\Trading-Bot\data\EURUSD_X_1D.csv
+[2026-07-26 18:23:19,986] INFO - ingestion - Fetching live exchange rate for EURUSD=X...
+[2026-07-26 18:23:20,069] INFO - ingestion - Current exchange rate for EURUSD=X: 1.1375269889831543
+[2026-07-26 18:23:20,593] INFO - ingestion - Loading cached data for EURUSD=X from D:\Programming\AI Projects\Trading-Bot\data\EURUSD_X_1D.csv
+[2026-07-26 20:06:42,545] INFO - ingestion - Dropped 1 rows containing missing/NaN price values.
+[2026-07-26 20:06:42,553] INFO - ingestion - Fetching EURUSD=X daily data from yfinance between 2024-01-01 and 2024-01-15...
+[2026-07-26 20:06:43,085] INFO - ingestion - Successfully cached data for EURUSD=X to D:\Programming\AI Projects\Trading-Bot\tests\tmp_data\EURUSD_X_1D.csv
+[2026-07-26 20:06:43,086] INFO - ingestion - Loading cached data for EURUSD=X from D:\Programming\AI Projects\Trading-Bot\tests\tmp_data\EURUSD_X_1D.csv
+[2026-07-26 20:06:43,682] INFO - ingestion - Fetching EURUSD=X daily data from yfinance between 2021-07-27 and 2026-07-26...
+[2026-07-26 20:06:43,843] INFO - ingestion - Successfully cached data for EURUSD=X to C:\Users\RYANEA~1\AppData\Local\Temp\test_mod5_5n608h71\data\EURUSD_X_1D.csv
+[2026-07-26 20:06:47,826] INFO - ingestion - Loading cached data for EURUSD=X from D:\Programming\AI Projects\Trading-Bot\data\EURUSD_X_1D.csv
+[2026-07-26 20:06:47,843] INFO - ingestion - Fetching live exchange rate for EURUSD=X...
+[2026-07-26 20:06:47,934] INFO - ingestion - Current exchange rate for EURUSD=X: 1.1375269889831543
+[2026-07-26 20:06:48,717] INFO - ingestion - Loading cached data for EURUSD=X from D:\Programming\AI Projects\Trading-Bot\data\EURUSD_X_1D.csv

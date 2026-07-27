@@ -1,0 +1,17 @@
+{
+  "Symbol": "GBPUSD=X",
+  "Starting_Balance_USD": 10000.0,
+  "Final_Balance_USD": 9877.98,
+  "Total_Return_Pct": -1.22,
+  "Total_Trades": 6,
+  "Win_Rate_Pct": 0.0,
+  "Profit_Factor": 0.5025,
+  "Max_Drawdown_Pct": -2.42,
+  "Avg_Net_PnL_USD": -20.3373,
+  "Sharpe_Approx": -4.2292,
+  "Outcome_Breakdown": {
+    "TP": 0,
+    "SL": 2,
+    "TIME_EXIT": 4
+  }
+}
